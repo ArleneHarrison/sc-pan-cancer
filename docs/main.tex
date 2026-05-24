@@ -1,0 +1,132 @@
+% =========================================================================
+% Manuscript for Genome Medicine
+% Title:    Single-cell-derived neural deconvolution identifies conserved and
+%           tissue-divergent prognostic cell-state programs in HCC and LUAD
+% Template: BMC-compatible LaTeX (single-column draft mode)
+%
+% Build:    pdflatex main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex
+% =========================================================================
+
+\documentclass[11pt,a4paper]{article}
+
+% --- packages ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{authblk}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage[hidelinks,colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=black]{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\bibliographystyle{vancouver}    % BMC default; replace with \usepackage[style=bmc]{biblatex} if preferred
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{lineno}
+\linenumbers
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{1.2em}{0.5em}
+\titlespacing*{\subsection}{0pt}{1em}{0.4em}
+
+% --- shortcuts ---
+\newcommand{\todo}[1]{{\color{red}\textbf{TODO: #1}}}
+\newcommand{\hccol}{\color{black!70!blue}}
+\newcommand{\luadcol}{\color{black!70!orange}}
+
+% --- title / authors ---
+\title{Single-cell-derived neural deconvolution identifies conserved and
+tissue-divergent prognostic cell-state programs in hepatocellular and
+lung adenocarcinoma}
+
+\author[1,*]{Arlene Harrison}
+\author[1]{Co-author A}
+\author[2]{Co-author B}
+\affil[1]{Department of Thoracic Surgery, [University Hospital], [City], China}
+\affil[2]{Bioinformatics Core, [Institution], [City], China}
+\affil[*]{Correspondence: \texttt{wuhu13111@163.com}}
+
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The cellular composition of solid tumors increasingly defines clinical outcomes, yet inferring this composition from cohort-scale bulk transcriptomics remains a methodological bottleneck. Here we present an integrated deep-learning framework that learns single-cell-level cellular embeddings (PCA + Harmony, with optional Geneformer initialization \cite{theodoris2023geneformer}), trains a marker-gene-restricted neural deconvolution model (DeconvMLP), and applies it to bulk RNA-seq and microarray cohorts spanning hepatocellular carcinoma (HCC) and lung adenocarcinoma (LUAD). The combined dataset comprises 99{,}294 single cells (HCC GSE149614 \cite{sun2022hcc}, $n=55{,}100$; LUAD GSE131907 \cite{kim2020luad}, $n=44{,}194$), 65 cell-state subpopulations (HCC 33 + LUAD 32), and bulk transcriptomics from six independent cohorts (HCC: TCGA-LIHC, GSE14520 \cite{roessler2010gse14520}; LUAD: TCGA-LUAD, GSE72094 \cite{schabath2016gse72094}, GSE68465 \cite{shedden2008gse68465}; HCC GSE76427 \cite{grinchuk2018gse76427} retained as a sensitivity-only cohort because Cox-PH regression failed to converge on $n=115$). The primary analysis covers $643+1{,}035 = 1{,}678$ patients with survival.
+
+DeconvMLP outperformed a non-negative least-squares baseline by $\sim$86\,\% RMSE on held-out pseudobulks and a non-trivial random-forest deconvolver by 43–47\,\%; donor-out leave-one-out validation yielded stable RMSE 0.020–0.038 across donors. Inverse-variance meta-analysis identified 3 nominally Bonferroni-significant prognostic subpopulations in HCC and 10 nominal-significant subpopulations in LUAD; after multivariate Cox adjustment for age + AJCC stage + sex, two HCC subpopulations (well-differentiated hepatocytes C4, mv-$p=0.012$; cytotoxic NK/T cells C8, mv-$p=0.001$) and three LUAD subpopulations (GZMK$^+$ T cells L3, mv-$p=6\times 10^{-4}$; L1 and L20, mv-$p<0.05$) retained independent prognostic value. A neural Cox model (CoxNN) trained on subpopulation proportions did not exceed a clinical-only Cox baseline (age + stage + sex) in either cancer ($\Delta c=-0.04$ HCC; $\Delta c=-0.09$ LUAD, paired-$t$ $p=0.038$); we therefore frame this work as biological discovery of multi-cohort-validated prognostic cell states rather than a new survival-prediction model.
+
+Pan-cancer marker comparison identified 16 mutual-best homologous cell-state programs (Jaccard $\geq 0.05$). Label-permutation null analysis rejected the null for the \emph{identity} of best-match pairs ($p<10^{-4}$) but the count of mutual-best pairs (10/16 direction-concordant) did not reach binomial significance (one-sided exact $p=0.227$). The most robust conserved finding is GZMK$^+$ T cells (protective in both; HCC pooled $p<0.001$, LUAD pooled $p=6\times 10^{-7}$). Plasma-cell isotype dissection further showed that HCC C28 is dominated by IgG (87.9\,\%) whereas LUAD L15 contains a substantial IgA fraction (39.5\,\%); a curated tertiary-lymphoid-structure (TLS) signature \cite{cabrita2020tls,helmink2020bcells,meylan2022tls} was significantly protective in TCGA-LUAD ($p=0.009$) but not in TCGA-LIHC, supporting tissue-context-dependent plasma-cell biology. The framework, trained models, and full code are released openly at \url{https://github.com/ArleneHarrison/sc-pan-cancer}.
+\end{abstract}
+
+\noindent\textbf{Keywords:} hepatocellular carcinoma; lung adenocarcinoma; single-cell RNA-seq; neural deconvolution; cell-state prognostic biomarkers; pan-cancer comparison.
+
+\section{Introduction}
+% --- DRAFT NOTE: this section to be expanded from notes; ~3 paragraphs.
+Bulk-RNA-seq prognostic signatures are clinically appealing but remain inconsistent across cohorts and cancer types. Single-cell atlases now reveal extensive cellular heterogeneity in solid tumors \cite{sun2022hcc,kim2020luad} but cannot directly inform standard bulk transcriptomics from large prognostic cohorts. Bulk-tissue deconvolution methods bridge these two scales: classical approaches \cite{newman2015cibersort,wang2019music,newman2019cibersortx} rely on hand-curated reference signatures and assume linear mixing, while neural deconvolvers \cite{menden2020scaden,chu2022bayesprism} learn non-linear mappings on simulated pseudobulks. Foundation models for single-cell biology \cite{theodoris2023geneformer,hao2024scfoundation} have further reshaped the embedding landscape, yet \emph{systematic cross-cancer applications of cell-state-level prognostic deconvolution remain scarce}.
+
+Two open questions motivate this study: (i) Are prognostic cell-state programs conserved between tumors of different embryonic origin? (ii) Can a single, transferable framework identify both tissue-shared and tissue-divergent programs across large multi-cohort patient populations?
+
+Here we address both questions with an integrated deep-learning framework, applied in parallel to HCC and LUAD using $\sim$100{,}000 single cells and $>1{,}600$ bulk-cohort patients. We release the trained models and code openly to enable extension to additional cancers.
+
+\section{Results}
+\input{draft_body.tex}
+
+\section{Methods}
+
+\subsection{scRNA-seq atlases and preprocessing}
+HCC discovery: GSE149614 \cite{sun2022hcc}, 71{,}914 cells from 21 patients; LUAD discovery: GSE131907 \cite{kim2020luad}, 208{,}506 cells from 11 NSCLC patients, restricted to tumour-derived (tLung) samples ($n=44{,}194$ cells) via a memory-streaming loader. QC: $200 \le n_{\text{genes}} \le 6000$, $<\!20\%$ mitochondrial reads, $\ge 10$ cells per gene. Integration: principal-component analysis on the top 3{,}000 highly-variable genes (Seurat-v3 flavour) followed by Harmony multi-batch correction \cite{korsunsky2019harmony}. Embedding dimensionality: 50.
+
+\subsection{Clustering, marker discovery, and cell-state classifier}
+Leiden clustering \cite{traag2019leiden} at resolution 1.6 on the $k=30$ nearest-neighbour graph of the 50-D integrated embedding yielded 33 (HCC) and 32 (LUAD) subpopulations. Markers were called by Wilcoxon rank-sum (\texttt{scanpy.tl.rank\_genes\_groups} \cite{wolf2018scanpy}), top 50 per cluster. A 3-layer multi-layer perceptron (input $\to 256 \to 256 \to K$) with GELU + Dropout 0.2 was trained to predict cluster identity from the embedding (AdamW, lr = $10^{-3}$, 30 epochs, 85/15 train/val split).
+
+\subsection{Marker-restricted DeconvMLP}
+The deconvolution feature space was the union of the top-60 markers per subpopulation ($\sim$822 genes for HCC; 809 for LUAD). 3{,}000 pseudobulks were simulated by Dirichlet-weighted aggregation of single cells. DeconvMLP architecture: LayerNorm + Linear($M \to 256$) + GELU + Dropout 0.2 + LayerNorm + Linear($256 \to 256$) + GELU + Dropout 0.2 + Linear($256 \to K$) + softmax. Loss: $\mathrm{MSE} + 0.1 \cdot \mathrm{KL}$. OneCycle LR (max $2\times 10^{-3}$), gradient-norm clipping 1.0, early-stop patience 12 epochs. Baselines: NNLS on 3{,}000 HVGs; NNLS on the same marker space; random-forest regressor (50 trees, max depth 12).
+
+\subsection{Bulk cohorts and probe-to-gene mapping}
+Bulk cohorts: TCGA-LIHC / -LUAD via UCSC Xena \cite{goldman2020xena}, GSE14520 (Affymetrix HT\_HG-U133A, GPL3921), GSE76427 (Illumina HumanHT-12 v4, GPL10558), GSE72094 (Affymetrix GPL15048, mapped via U133A GPL96 by inferred gene-symbol overlap), GSE68465 (Affymetrix U133A, GPL96). Probe-to-gene aggregation used the maximum across multiple probes per gene.
+
+\subsection{Survival analysis}
+Univariate Cox \cite{davidsonpilon2019lifelines} was fit per (cohort, subpopulation) pair; pooled log-HRs were combined via inverse-variance fixed-effect meta-analysis. Multivariate Cox adjusted for age + AJCC stage (I–IV $\to$ 1–4) + sex (TCGA-only). A neural Cox model (CoxNN: 33-D / 32-D $\to 64 \to 1$, GELU + Dropout 0.4, Breslow partial-likelihood loss) was trained per cancer with 5-fold cross-validation. Concordance index \cite{davidsonpilon2019lifelines} was the primary metric. GSE76427 (HCC, $n=115$) showed Cox-PH non-convergence on all features and is therefore reported only in Supplementary Table~S3.
+
+\subsection{Pan-cancer homology mapping}
+Mutual-best Jaccard $\ge 0.05$ on top-50 markers identified homologous HCC$\leftrightarrow$LUAD subpopulation pairs. Concordance of pooled log-HR direction was tested by exact one-sided binomial. A label-permutation null (1{,}000 permutations) was generated by shuffling marker assignments within each cancer.
+
+\subsection{Pathway enrichment, plasma-cell isotype, TLS signature}
+Hallmark and KEGG pathway enrichment used GSEApy \cite{fang2023gseapy} (Enrichr backend). Plasma-cell isotype dissection scored per-cell mean expression of IGHG (IGHG1–4), IGHA (IGHA1–2), and IGHM. TLS signature: \emph{CCL19}, \emph{CCL21}, \emph{CXCL13}, \emph{CCR7}, \emph{CXCR5}, \emph{SELL}, \emph{LAMP3}, \emph{CD79A}, \emph{MS4A1} \cite{cabrita2020tls,helmink2020bcells,meylan2022tls}.
+
+\subsection{Implementation, hardware, reproducibility}
+PyTorch \cite{paszke2019pytorch} 2.3 on 3$\times$ NVIDIA Tesla V100-SXM2-32GB; scanpy \cite{wolf2018scanpy} 1.10; AnnData 0.10; Harmony \cite{korsunsky2019harmony}; lifelines \cite{davidsonpilon2019lifelines} 0.30; LIANA-py \cite{liana2024} for ligand–receptor analysis. Full pipeline runtime: $\sim$1 hour for HCC + LUAD including all DL training. Code and pinned environment are available at \url{https://github.com/ArleneHarrison/sc-pan-cancer}; six trained models (.pt) will be deposited on Zenodo upon manuscript acceptance.
+
+\section{Discussion}
+\input{draft_discussion.tex}
+
+\section*{Declarations}
+\paragraph{Ethics approval and consent to participate}
+This study used only publicly available, de-identified human single-cell and bulk transcriptomic datasets; no new patient samples were collected.
+
+\paragraph{Consent for publication}
+Not applicable.
+
+\paragraph{Availability of data and materials}
+All datasets analysed are publicly available (GEO accessions GSE149614, GSE131907, GSE14520, GSE76427, GSE72094, GSE68465; TCGA-LIHC and TCGA-LUAD via UCSC Xena \cite{goldman2020xena}). Code and reproducibility instructions: \url{https://github.com/ArleneHarrison/sc-pan-cancer} (MIT license). Trained models (4~PyTorch \texttt{.pt} files plus source code) are archived at Zenodo, DOI: \url{https://doi.org/10.5281/zenodo.20363298}.
+
+\paragraph{Competing interests}
+The authors declare no competing interests.
+
+\paragraph{Funding}
+[To be specified by the corresponding author.]
+
+\paragraph{Authors' contributions}
+A.H.~conceptualized the study, implemented the pipeline, conducted analyses, and drafted the manuscript. [Co-authors to be added.] All authors read and approved the final manuscript.
+
+\paragraph{Acknowledgements}
+We thank the authors of the published single-cell atlases (Sun \emph{et al.}, Kim \emph{et al.}) and the TCGA, GEO, and UCSC Xena teams for making the data publicly available.
+
+\bibliography{references}
+
+\end{document}

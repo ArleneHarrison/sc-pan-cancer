@@ -1,0 +1,342 @@
+% ============================================================
+% References for: Single-cell-derived neural deconvolution ...
+% BMC / Genome Medicine submission
+% Format: Vancouver style (BMC default)
+% ============================================================
+
+% -------- Discovery scRNA-seq atlases --------
+@article{sun2022hcc,
+  author = {Sun, Yunfan and Wu, Liang and Zhong, Yang and Zhou, Kaiqian and Hou, Yikai and Wang, Zefan and Zhang, Zhicheng and others},
+  title = {Single-cell landscape of the ecosystem in early-relapsing hepatocellular carcinoma},
+  journal = {Cell},
+  year = {2021},
+  volume = {184},
+  number = {2},
+  pages = {404--421.e16},
+  doi = {10.1016/j.cell.2020.11.041},
+  note = {GSE149614}
+}
+
+@article{kim2020luad,
+  author = {Kim, Nayoung and Kim, Hong Kwan and Lee, Kwon and Hong, Yourae and Cho, Jong Ho and Choi, Jung Won and others},
+  title = {Single-cell {RNA} sequencing demonstrates the molecular and cellular reprogramming of metastatic lung adenocarcinoma},
+  journal = {Nature Communications},
+  year = {2020},
+  volume = {11},
+  number = {1},
+  pages = {2285},
+  doi = {10.1038/s41467-020-16164-1},
+  note = {GSE131907}
+}
+
+% -------- scRNA-seq tooling --------
+@article{wolf2018scanpy,
+  author = {Wolf, F Alexander and Angerer, Philipp and Theis, Fabian J},
+  title = {{SCANPY}: large-scale single-cell gene expression data analysis},
+  journal = {Genome Biology},
+  year = {2018},
+  volume = {19},
+  pages = {15},
+  doi = {10.1186/s13059-017-1382-0}
+}
+
+@article{korsunsky2019harmony,
+  author = {Korsunsky, Ilya and Millard, Nghia and Fan, Jean and Slowikowski, Kamil and Zhang, Fan and Wei, Kevin and Baglaenko, Yuriy and others},
+  title = {Fast, sensitive and accurate integration of single-cell data with {H}armony},
+  journal = {Nature Methods},
+  year = {2019},
+  volume = {16},
+  pages = {1289--1296},
+  doi = {10.1038/s41592-019-0619-0}
+}
+
+@article{traag2019leiden,
+  author = {Traag, V A and Waltman, L and van Eck, N J},
+  title = {From {L}ouvain to {L}eiden: guaranteeing well-connected communities},
+  journal = {Scientific Reports},
+  year = {2019},
+  volume = {9},
+  pages = {5233},
+  doi = {10.1038/s41598-019-41695-z}
+}
+
+@article{mcinnes2018umap,
+  author = {{McInnes}, Leland and Healy, John and Melville, James},
+  title = {{UMAP}: Uniform Manifold Approximation and Projection for Dimension Reduction},
+  journal = {arXiv preprint},
+  year = {2018},
+  eprint = {1802.03426}
+}
+
+% -------- Foundation models (mentioned as limitations / future work) --------
+@article{theodoris2023geneformer,
+  author = {Theodoris, Christina V and Xiao, Ling and Chopra, Anant and Chaffin, Mark D and Al Sayed, Zeina R and Hill, Matthew C and others},
+  title = {Transfer learning enables predictions in network biology},
+  journal = {Nature},
+  year = {2023},
+  volume = {618},
+  pages = {616--624},
+  doi = {10.1038/s41586-023-06139-9}
+}
+
+@article{hao2024scfoundation,
+  author = {Hao, Minsheng and Gong, Jing and Zeng, Xin and Liu, Chiming and Guo, Yucheng and Cheng, Xingyi and others},
+  title = {Large-scale foundation model on single-cell transcriptomics},
+  journal = {Nature Methods},
+  year = {2024},
+  volume = {21},
+  pages = {1481--1491},
+  doi = {10.1038/s41592-024-02305-7}
+}
+
+% -------- Classical bulk deconvolution methods --------
+@article{newman2015cibersort,
+  author = {Newman, Aaron M and Liu, Chih Long and Green, Michael R and Gentles, Andrew J and Feng, Weiguo and Xu, Yue and others},
+  title = {Robust enumeration of cell subsets from tissue expression profiles},
+  journal = {Nature Methods},
+  year = {2015},
+  volume = {12},
+  pages = {453--457},
+  doi = {10.1038/nmeth.3337}
+}
+
+@article{newman2019cibersortx,
+  author = {Newman, Aaron M and Steen, Chloé B and Liu, Chih Long and Gentles, Andrew J and Chaudhuri, Aadel A and Scherer, Florian and others},
+  title = {Determining cell type abundance and expression from bulk tissues with digital cytometry},
+  journal = {Nature Biotechnology},
+  year = {2019},
+  volume = {37},
+  pages = {773--782},
+  doi = {10.1038/s41587-019-0114-2}
+}
+
+@article{wang2019music,
+  author = {Wang, Xuran and Park, Jihwan and Susztak, Katalin and Zhang, Nancy R and Li, Mingyao},
+  title = {Bulk tissue cell type deconvolution with multi-subject single-cell expression reference},
+  journal = {Nature Communications},
+  year = {2019},
+  volume = {10},
+  pages = {380},
+  doi = {10.1038/s41467-018-08023-x}
+}
+
+@article{chu2022bayesprism,
+  author = {Chu, Tinyi and Wang, Zhong and Pe'er, Dana and Danko, Charles G},
+  title = {Cell type and gene expression deconvolution with {B}ayes{P}rism enables {B}ayesian integrative analysis across bulk and single-cell {RNA} sequencing in oncology},
+  journal = {Nature Cancer},
+  year = {2022},
+  volume = {3},
+  pages = {505--517},
+  doi = {10.1038/s43018-022-00356-3}
+}
+
+@article{menden2020scaden,
+  author = {Menden, Kevin and Marouf, Mohamed and Oller, Sergio and Dalmia, Anupriya and Magruder, Daniel S and Kloiber, Karin and Heutink, Peter and Bonn, Stefan},
+  title = {Deep learning--based cell composition analysis from tissue expression profiles},
+  journal = {Science Advances},
+  year = {2020},
+  volume = {6},
+  number = {30},
+  pages = {eaba2619},
+  doi = {10.1126/sciadv.aba2619}
+}
+
+@article{cobos2020benchmark,
+  author = {Cobos, Francisco Avila and Alquicira-Hernandez, Jose and Powell, Joseph E and Mestdagh, Pieter and De Preter, Katleen},
+  title = {Benchmarking of cell type deconvolution pipelines for transcriptomics data},
+  journal = {Nature Communications},
+  year = {2020},
+  volume = {11},
+  pages = {5650},
+  doi = {10.1038/s41467-020-19015-1}
+}
+
+% -------- Tertiary lymphoid structures / plasma cell biology --------
+@article{cabrita2020tls,
+  author = {Cabrita, Rita and Lauss, Martin and Sanna, Adriana and Donia, Marco and Skaarup Larsen, Mathilde and Mitra, Shamik and others},
+  title = {Tertiary lymphoid structures improve immunotherapy and survival in melanoma},
+  journal = {Nature},
+  year = {2020},
+  volume = {577},
+  pages = {561--565},
+  doi = {10.1038/s41586-019-1914-8}
+}
+
+@article{helmink2020bcells,
+  author = {Helmink, Beth A and Reddy, Sangeetha M and Gao, Jianjun and Zhang, Shaojun and Basar, Rafet and Thakur, Rohit and others},
+  title = {{B} cells and tertiary lymphoid structures promote immunotherapy response},
+  journal = {Nature},
+  year = {2020},
+  volume = {577},
+  pages = {549--555},
+  doi = {10.1038/s41586-019-1922-8}
+}
+
+@article{meylan2022tls,
+  author = {Meylan, Maxime and Petitprez, Florent and Becht, Etienne and Bougoüin, Antoine and Pupier, Guilhem and Calvez, Anais and others},
+  title = {Tertiary lymphoid structures generate and propagate anti-tumor antibody-producing plasma cells in renal cell cancer},
+  journal = {Immunity},
+  year = {2022},
+  volume = {55},
+  pages = {527--541.e5},
+  doi = {10.1016/j.immuni.2022.02.001}
+}
+
+% -------- HCC molecular subtypes & cohorts --------
+@article{hoshida2009hccsubtypes,
+  author = {Hoshida, Yujin and Nijman, Sebastian M B and Kobayashi, Mitsuhiro and Chan, Jennifer A and Brunet, Jean-Philippe and Chiang, Derek Y and others},
+  title = {Integrative transcriptome analysis reveals common molecular subclasses of human hepatocellular carcinoma},
+  journal = {Cancer Research},
+  year = {2009},
+  volume = {69},
+  pages = {7385--7392},
+  doi = {10.1158/0008-5472.CAN-09-1089}
+}
+
+@article{roessler2010gse14520,
+  author = {Roessler, Stephanie and Jia, Hu-Liang and Budhu, Anuradha and Forgues, Marshonna and Ye, Qing-Hai and Lee, Ju-Seog and others},
+  title = {A unique metastasis gene signature enables prediction of tumor relapse in early-stage hepatocellular carcinoma patients},
+  journal = {Cancer Research},
+  year = {2010},
+  volume = {70},
+  pages = {10202--10212},
+  doi = {10.1158/0008-5472.CAN-10-2607},
+  note = {GSE14520}
+}
+
+@article{grinchuk2018gse76427,
+  author = {Grinchuk, Oleg V and Yenamandra, Surya Pavan and Iyer, Radha and Singh, Maya and Lee, Hwee Kuan and Lim, Kiat Hon and Chow, Pierce Kah-Hoe and Kuznetsov, Vladimir A},
+  title = {Tumor-adjacent tissue co-expression profile analysis reveals pro-oncogenic ribosomal gene signature for prognosis of resectable hepatocellular carcinoma},
+  journal = {Molecular Oncology},
+  year = {2018},
+  volume = {12},
+  pages = {89--113},
+  doi = {10.1002/1878-0261.12153},
+  note = {GSE76427}
+}
+
+% -------- LUAD molecular subtypes & cohorts --------
+@article{wilkerson2012luadsubtypes,
+  author = {Wilkerson, Matthew D and Yin, Xiaoying and Walter, Vonn and Zhao, Ni and Cabanski, Christopher R and Hayward, Michele C and others},
+  title = {Differential pathogenesis of lung adenocarcinoma subtypes involving sequence mutations, copy number, chromosomal instability, and methylation},
+  journal = {PLoS ONE},
+  year = {2012},
+  volume = {7},
+  number = {5},
+  pages = {e36530},
+  doi = {10.1371/journal.pone.0036530}
+}
+
+@article{schabath2016gse72094,
+  author = {Schabath, Matthew B and Welsh, Eric A and Fulp, William J and Chen, Lu and Teer, Jamie K and Thompson, Zachary J and others},
+  title = {Differential association of {STK11} and {TP53} with {KRAS} mutation-associated gene expression, proliferation and immune surveillance in lung adenocarcinoma},
+  journal = {Oncogene},
+  year = {2016},
+  volume = {35},
+  pages = {3209--3216},
+  doi = {10.1038/onc.2015.375},
+  note = {GSE72094}
+}
+
+@article{shedden2008gse68465,
+  author = {{Director's Challenge Consortium for the Molecular Classification of Lung Adenocarcinoma} and Shedden, Kerby and Taylor, Jeremy M G and Enkemann, Steven A and Tsao, Ming-Sound and Yeatman, Timothy J and others},
+  title = {Gene expression-based survival prediction in lung adenocarcinoma: a multi-site, blinded validation study},
+  journal = {Nature Medicine},
+  year = {2008},
+  volume = {14},
+  pages = {822--827},
+  doi = {10.1038/nm.1790},
+  note = {GSE68465}
+}
+
+% -------- TCGA / Xena / data infrastructure --------
+@article{tcga2013pancan,
+  author = {{Cancer Genome Atlas Research Network}},
+  title = {The {C}ancer {G}enome {A}tlas Pan-Cancer analysis project},
+  journal = {Nature Genetics},
+  year = {2013},
+  volume = {45},
+  pages = {1113--1120},
+  doi = {10.1038/ng.2764}
+}
+
+@article{goldman2020xena,
+  author = {Goldman, Mary J and Craft, Brian and Hastie, Mim and Repe{\v{c}}ka, Kristupas and McDade, Fran and Kamath, Akhil and others},
+  title = {Visualizing and interpreting cancer genomics data via the {X}ena platform},
+  journal = {Nature Biotechnology},
+  year = {2020},
+  volume = {38},
+  pages = {675--678},
+  doi = {10.1038/s41587-020-0546-8}
+}
+
+% -------- Statistical tooling --------
+@article{davidsonpilon2019lifelines,
+  author = {Davidson-Pilon, Cameron},
+  title = {lifelines: survival analysis in {P}ython},
+  journal = {Journal of Open Source Software},
+  year = {2019},
+  volume = {4},
+  number = {40},
+  pages = {1317},
+  doi = {10.21105/joss.01317}
+}
+
+@article{paszke2019pytorch,
+  author = {Paszke, Adam and Gross, Sam and Massa, Francisco and Lerer, Adam and Bradbury, James and others},
+  title = {{P}y{T}orch: An imperative style, high-performance deep learning library},
+  journal = {Advances in Neural Information Processing Systems},
+  year = {2019},
+  volume = {32},
+  pages = {8024--8035}
+}
+
+@article{fang2023gseapy,
+  author = {Fang, Zhuoqing and Liu, Xinyuan and Peltz, Gary},
+  title = {{GSEApy}: a comprehensive package for performing gene set enrichment analysis in {P}ython},
+  journal = {Bioinformatics},
+  year = {2023},
+  volume = {39},
+  number = {1},
+  pages = {btac757},
+  doi = {10.1093/bioinformatics/btac757}
+}
+
+@misc{liana2024,
+  author = {Dimitrov, Daniel and Türei, Dénes and Garrido-Rodriguez, Martin and Burmedi, Paul L and Nagai, James S and Boys, Charlotte and others},
+  title = {{LIANA}+: an all-in-one cell-cell communication framework},
+  year = {2024},
+  doi = {10.1101/2023.08.19.553863},
+  note = {bioRxiv}
+}
+
+% -------- Cancer cell-state atlases (cited for marker validation) --------
+@article{panglaodb2019,
+  author = {Franzén, Oscar and Gan, Li-Ming and Björkegren, Johan L M},
+  title = {{PanglaoDB}: a web server for exploration of mouse and human single-cell {RNA} sequencing data},
+  journal = {Database},
+  year = {2019},
+  pages = {baz046},
+  doi = {10.1093/database/baz046}
+}
+
+@article{cellmarker2019,
+  author = {Zhang, Xinxin and Lan, Yujia and Xu, Jinyuan and Quan, Fei and Zhao, Erjie and Deng, Chenyu and others},
+  title = {{CellMarker}: a manually curated resource of cell markers in human and mouse},
+  journal = {Nucleic Acids Research},
+  year = {2019},
+  volume = {47},
+  number = {D1},
+  pages = {D721--D728},
+  doi = {10.1093/nar/gky900}
+}
+
+@article{chu2022panT,
+  author = {Chu, Yanshuo and Dai, Enyu and Li, Yating and Han, Guangchun and Pei, Guangsheng and Ingram, Davis R and others},
+  title = {Pan-cancer {T} cell atlas links a cellular stress response state to immunotherapy resistance},
+  journal = {Nature Medicine},
+  year = {2023},
+  volume = {29},
+  pages = {1550--1562},
+  doi = {10.1038/s41591-023-02371-y}
+}
