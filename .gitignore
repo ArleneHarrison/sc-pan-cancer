@@ -1,0 +1,14 @@
+﻿__pycache__/
+*.pyc
+.cache/
+data/raw/
+data/interim/
+data/processed/
+models/checkpoints/
+*.npz
+*.h5
+*.h5ad
+*.pt
+logs/
+wandb/
+.DS_Store
